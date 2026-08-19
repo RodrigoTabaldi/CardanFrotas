@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { cn } from '@/utils/cn'
 
 export interface LogoProps {
@@ -5,71 +6,71 @@ export interface LogoProps {
   tamanho?: number
   /** Anel de pulso ao redor da marca — sinaliza rastreamento ativo. */
   pulsante?: boolean
+  /** Mostra a assinatura "Gestão de frotas" sob o logotipo. */
+  assinatura?: boolean
   className?: string
 }
 
 /**
- * Marca do FleetTrack Pro.
+ * Marca da Cardan.
  *
- * O símbolo combina três ideias: a silhueta do caminhão (o ativo), a linha
- * ascendente vazada na lateral do baú (o lucro) e — quando `pulsante` — o
- * anel de sinal ao redor (o rastreamento em tempo real). O SVG é inline, e
- * não um arquivo referenciado, para herdar a cor do texto e poder animar.
+ * O símbolo é a junta cardan vista de frente: a cruzeta dentro do anel. É a
+ * peça que transmite o giro do motor até a roda mesmo quando os eixos estão
+ * desalinhados — que é exatamente o que o produto faz com a decisão do gestor
+ * até a ponta da operação.
+ *
+ * Duas regras de desenho que o SVG obedece:
+ *   · a cruzeta vaza o anel nos quatro braços — a junta é uma peça só, não um
+ *     ícone posto dentro de um círculo;
+ *   · o cubo central é furo de verdade, aberto por máscara, e não um círculo
+ *     pintado da cor do fundo. É isso que deixa a marca pousar sobre grafite,
+ *     osso ou foto sem precisar de uma variante para cada caso — e é o furo
+ *     que faz a peça parecer mecânica em vez de um sinal de adição.
+ *
+ * O SVG é inline, e não um arquivo referenciado, para herdar os tokens de cor
+ * e poder animar.
  */
-export function Logo({ variante = 'completo', tamanho = 36, pulsante = false, className }: LogoProps) {
+export function Logo({
+  variante = 'completo',
+  tamanho = 36,
+  pulsante = false,
+  assinatura = true,
+  className,
+}: LogoProps) {
+  // Duas marcas na mesma página não podem disputar o mesmo id de máscara.
+  const idMascara = `cardan-furo-${useId().replace(/:/g, '')}`
+
   const marca = (
     <span className="relative inline-flex shrink-0" style={{ width: tamanho, height: tamanho }}>
       {pulsante && (
         <span
-          className="animate-pulse-ring absolute inset-0 rounded-[28%] bg-[var(--color-primary)]"
+          className="animate-pulse-ring absolute inset-0 rounded-full bg-[var(--color-brand)] opacity-40"
           aria-hidden="true"
         />
       )}
 
       <svg
-        viewBox="0 0 64 64"
+        viewBox="0 0 88 88"
         width={tamanho}
         height={tamanho}
         className="relative"
         role="img"
-        aria-label="FleetTrack Pro"
+        aria-label="Cardan"
       >
         <defs>
-          <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2563eb" />
-            <stop offset="55%" stopColor="#1d4ed8" />
-            <stop offset="100%" stopColor="#0f172a" />
-          </linearGradient>
+          <mask id={idMascara}>
+            <rect width="88" height="88" fill="#fff" />
+            <circle cx="44" cy="44" r="9" fill="#000" />
+          </mask>
         </defs>
 
-        <rect width="64" height="64" rx="16" fill="url(#logo-bg)" />
-
-        <path
-          fill="#ffffff"
-          d="M10 19h25a2 2 0 0 1 2 2v6h5.6a4 4 0 0 1 3.16 1.54l3.4 4.36A4 4 0 0 1 50 35.36V39a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V21a2 2 0 0 1 2-2z"
-        />
-
-        <path
-          fill="none"
-          stroke="#0f172a"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M13 35.5 19.5 28 24.5 31.5 32 23"
-        />
-        <path
-          fill="none"
-          stroke="#0f172a"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M26.5 23H32v5.5"
-        />
-
-        <circle cx="18" cy="45" r="5" fill="#ffffff" />
-        <circle cx="18" cy="45" r="1.9" fill="#1d4ed8" />
-        <circle cx="43" cy="45" r="5" fill="#ffffff" />
-        <circle cx="43" cy="45" r="1.9" fill="#1d4ed8" />
+        <g mask={`url(#${idMascara})`} fill="var(--color-brand)">
+          {/* Anel externo — o corpo da junta */}
+          <circle cx="44" cy="44" r="41" fill="none" stroke="var(--color-brand)" strokeWidth="3" />
+          {/* Cruzeta — os dois eixos, vazando o anel */}
+          <rect x="38" y="8" width="12" height="72" rx="4" />
+          <rect x="8" y="38" width="72" height="12" rx="4" />
+        </g>
       </svg>
     </span>
   )
@@ -77,15 +78,17 @@ export function Logo({ variante = 'completo', tamanho = 36, pulsante = false, cl
   if (variante === 'icone') return <span className={className}>{marca}</span>
 
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
+    <span className={cn('inline-flex items-center gap-3', className)}>
       {marca}
       <span className="flex min-w-0 flex-col leading-none">
-        <span className="font-display text-[15px] font-bold tracking-tight">
-          FleetTrack<span className="text-[var(--color-primary)]"> Pro</span>
-        </span>
-        <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.14em] opacity-55">
-          Logistics Intelligence
-        </span>
+        {/* O logotipo vive do espacejamento largo: é o que dá à palavra o ar
+            de placa de sinalização em vez de nome de startup. */}
+        <span className="font-display text-[17px] font-medium tracking-[0.18em]">CARDAN</span>
+        {assinatura && (
+          <span className="mt-[7px] text-[8.5px] font-medium uppercase tracking-[0.26em] opacity-60">
+            Gestão de frotas
+          </span>
+        )}
       </span>
     </span>
   )

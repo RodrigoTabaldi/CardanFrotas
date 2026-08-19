@@ -4,49 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <title>FleetTrack Pro — Gestão Inteligente de Frotas</title>
+    <title>Cardan — Gestão de Frotas</title>
     <meta
       name="description"
-      content="FleetTrack Pro — plataforma de gestão de frota de caminhões com rastreamento GPS em tempo real, controle financeiro e previsão de custos. Sua frota em tempo real. Lucros visíveis."
+      content="Cardan — plataforma de gestão de frota de caminhões com rastreamento GPS em tempo real, controle financeiro e previsão de custos. Sob controle, quilômetro a quilômetro."
     />
-    <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
 
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="apple-touch-icon" href="/logo.svg" />
-    <link rel="canonical" href="https://fleettrack.com.br" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://cardan.com.br" />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FleetTrack Pro" />
-    <meta property="og:title" content="FleetTrack Pro — Gestão Inteligente de Frotas" />
+    <meta property="og:site_name" content="Cardan" />
+    <meta property="og:title" content="Cardan — Gestão de Frotas" />
     <meta
       property="og:description"
-      content="Sua frota em tempo real. Lucros visíveis. Rastreamento GPS, rentabilidade por rota e previsão de custos numa única plataforma."
+      content="Sob controle, quilômetro a quilômetro. Rastreamento GPS, rentabilidade por rota e previsão de custos numa única plataforma."
     />
-    <meta property="og:image" content="/og-image.svg" />
-    <meta property="og:url" content="https://fleettrack.com.br" />
+    <meta property="og:image" content="https://cardan.com.br/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cardan — gestão de frotas" />
+    <meta property="og:url" content="https://cardan.com.br" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Tipografia: uma família de interface e uma de medida.
-         Archivo (variável 400–700) é grotesca de sinalização viária — carrega
-         título e corpo pelo contraste de peso, sem precisar de uma segunda voz.
-         IBM Plex Mono entra só onde monoespaçado é medida: R$, km, placa, hora. -->
+    <!-- Tipografia: três vozes, cada uma com um trabalho.
+         Space Grotesk carrega título — é a grotesca de contraformas quadradas
+           que responde ao desenho geométrico do símbolo.
+         Inter carrega interface e corpo, e o trabalho dela é sumir.
+         JetBrains Mono entra só onde monoespaçado é medida: placa, km, R$, hora. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "FleetTrack Pro",
+        "name": "Cardan",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "description": "Plataforma inteligente de gestão de frota de caminhões com rastreamento em tempo real e análise de rentabilidade.",
+        "description": "Plataforma de gestão de frota de caminhões com rastreamento em tempo real e análise de rentabilidade.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
       }
     </script>
@@ -56,7 +61,7 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('fleettrack.theme') || 'system';
+          var stored = localStorage.getItem('cardan.theme') || 'system';
           var dark =
             stored === 'dark' ||
             (stored === 'system' &&

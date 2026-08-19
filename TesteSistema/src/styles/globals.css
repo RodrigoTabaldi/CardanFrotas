@@ -14,8 +14,11 @@
    e é isso que permite `.dark` retematizar tudo em tempo de execução.
    ---------------------------------------------------------------------------- */
 @theme inline {
+  --color-brand: var(--color-brand);
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
+  /* Tinta legivel da marca. O ambar puro preenche; este escreve. */
+  --color-primary-ink: var(--color-primary-ink);
   --color-primary-subtle: var(--color-primary-subtle);
   --color-primary-fg: var(--color-primary-fg);
 
@@ -56,6 +59,7 @@
   --color-nav-fg: var(--color-nav-fg);
   --color-nav-fg-active: var(--color-nav-fg-active);
   --color-nav-active: var(--color-nav-active-bg);
+  --color-nav-accent: var(--color-nav-accent);
   --color-nav-border: var(--color-nav-border);
 
   --font-display: var(--font-family-display);
@@ -103,9 +107,9 @@
     font-size: 15px;
     line-height: 1.55;
     font-weight: 400;
-    /* Archivo abre um pouco no corpo; um resto de tracking negativo devolve
-       a densidade sem fechar as contraformas. */
-    letter-spacing: -0.006em;
+    /* Inter já vem ótica no tamanho de interface; um resto mínimo de tracking
+       negativo assenta o texto sem fechar as contraformas. */
+    letter-spacing: -0.009em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition:
@@ -115,7 +119,8 @@
 
   /* Escala de papéis. Os degraus são largos de propósito: títulos adjacentes
      com tamanhos parecidos não conseguem carregar trabalhos diferentes.
-     Piso de tracking em -0.04em — abaixo disso a Archivo colide. */
+     A Space Grotesk já é estreita de desenho, então o tracking negativo aqui
+     é menor que o de uma grotesca comum — passar de -0.03em colide. */
   h1, h2, h3, h4 {
     font-family: var(--font-family-display);
     color: var(--color-text);
@@ -126,21 +131,21 @@
     font-size: 1.75rem;
     line-height: 1.12;
     font-weight: 650;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.022em;
   }
 
   h2 {
     font-size: 1.3rem;
     line-height: 1.2;
     font-weight: 600;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.018em;
   }
 
   h3 {
     font-size: 1rem;
     line-height: 1.35;
     font-weight: 600;
-    letter-spacing: -0.014em;
+    letter-spacing: -0.011em;
   }
 
   @media (min-width: 1024px) {
@@ -153,13 +158,13 @@
   h2 + *, h3 + * { margin-top: var(--spacing-md); }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
+    background-color: color-mix(in srgb, var(--color-brand) 28%, transparent);
   }
 
   /* Prosa no intervalo confortável de leitura */
@@ -171,7 +176,7 @@
    ---------------------------------------------------------------------------- */
 @layer utilities {
   /* Números que mudam ao vivo não podem reflowar — mas alinhar dígito não
-     exige trocar de família. `tabular` mantém a Archivo e liga só as figuras
+     exige trocar de família. `tabular` mantém a Inter e liga só as figuras
      tabulares, que é o que resolve o problema. */
   .tabular {
     font-variant-numeric: tabular-nums;
