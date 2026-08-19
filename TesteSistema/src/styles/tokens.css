@@ -1,0 +1,312 @@
+/* ============================================================================
+   FleetTrack Pro — Design Tokens
+
+   MUNDO VISUAL: "painel de despacho".
+   A referência não é um SaaS genérico, é o quadro de despacho de uma
+   transportadora: papel de romaneio, sinalização rodoviária, sala de
+   monitoramento. Daí vêm três decisões que atravessam tudo:
+
+     · a tela clara é papel morno, não branco de laboratório;
+     · a tela escura é sala de controle — grafite frio, nunca o claro invertido;
+     · a informação se separa por fio e por espaço, não por caixa.
+
+   Três camadas:
+     1 · Primitivo  — valores crus. Componente nenhum usa.
+     2 · Semântico  — papéis. É o que os componentes consomem.
+     3 · Componente — contratos por componente, montados sobre a camada 2.
+   ========================================================================== */
+
+:root {
+  /* ==================================================================
+     CAMADA 1 · PRIMITIVO
+     ================================================================== */
+
+  /* Tinta — azul de nanquim. Fugimos do azul padrão de framework: este é
+     mais escuro e menos saturado, e por isso aguenta ser estrutural
+     sem gritar. */
+  --tinta-50: #eef3fa;
+  --tinta-100: #dae5f4;
+  --tinta-200: #b4c9e6;
+  --tinta-400: #4a74ad;
+  --tinta-600: #1e4fa3;
+  --tinta-700: #163b7a;
+  --tinta-900: #11223f;
+  --tinta-950: #0b1526;
+
+  /* Papel — neutros mornos. Cinza puro é o default de quem não escolheu;
+     estes têm um resto de ocre que faz a tela parecer documento. */
+  --papel-0: #ffffff;
+  --papel-50: #faf9f6;
+  --papel-100: #f3f1ec;
+  --papel-200: #e5e2d9;
+  --papel-300: #d2cec2;
+  --papel-500: #7d7869;
+  --papel-600: #5c5850;
+  --papel-950: #121110;
+
+  /* Grafite — neutros frios, exclusivos do modo escuro */
+  --grafite-950: #0e1116;
+  --grafite-900: #14181f;
+  --grafite-800: #1b2029;
+  --grafite-700: #242a35;
+  --grafite-600: #333a47;
+  --grafite-500: #5b6472;
+  --grafite-400: #8a929e;
+
+  /* Sinalização — semântica emprestada da estrada, não da paleta de framework */
+  --verde-600: #1f6b45;
+  --verde-400: #4fa87a;
+  --verde-100: #dcefe4;
+  --ambar-600: #a8590a;
+  --ambar-400: #dd9a33;
+  --ambar-100: #f7e9d3;
+  --vermelho-600: #a32a20;
+  --vermelho-400: #d9695d;
+  --vermelho-100: #f7dedb;
+  --ciano-600: #16697a;
+  --ciano-400: #4aa8ba;
+  --ciano-100: #d7ecf0;
+  --roxo-600: #6b3f96;
+  --roxo-400: #a37cc7;
+  --roxo-100: #ece2f5;
+
+  /* Famílias.
+     Archivo: grotesca com origem em sinalização viária e editorial — tem voz
+     própria, e não é a fonte default de todo painel de SaaS.
+     IBM Plex Mono: só onde monoespaçado é medida de verdade (km, R$, placa),
+     nunca como fantasia de "técnico". */
+  --font-family-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Espaço — base 4, com os passos intermediários que uma escala de 8 perde */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  /* Raio — contido. Cápsula é enfeite; aqui só o chip de status merece. */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Sombra — todas com deslocamento e desfoque. Halo colorido sem offset é
+     decoração, e por isso não existe aqui. */
+  --shadow-xs: 0 1px 2px -1px rgb(28 27 25 / 0.14);
+  --shadow-sm: 0 1px 2px -1px rgb(28 27 25 / 0.14);
+  --shadow-md: 0 2px 4px -2px rgb(28 27 25 / 0.16), 0 1px 2px -1px rgb(28 27 25 / 0.1);
+  --shadow-lg: 0 8px 16px -8px rgb(28 27 25 / 0.2), 0 2px 6px -3px rgb(28 27 25 / 0.12);
+  --shadow-xl: 0 20px 32px -16px rgb(28 27 25 / 0.26), 0 6px 12px -6px rgb(28 27 25 / 0.14);
+  --shadow-elevation: 0 28px 48px -24px rgb(28 27 25 / 0.32), 0 8px 16px -8px rgb(28 27 25 / 0.16);
+
+  /* Tempo */
+  --duration-instant: 60ms;
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-slower: 480ms;
+  --duration-chart: 620ms;
+
+  /* Curvas — desaceleração exponencial. Objetos reais param suave;
+     mola e elástico datam a interface, então não há nenhuma aqui. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Mantido pelo nome porque componentes já o consomem; hoje é a mesma
+     desaceleração exponencial, sem ultrapassagem. */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Empilhamento */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+
+  /* ==================================================================
+     CAMADA 2 · SEMÂNTICO — tema claro
+     ================================================================== */
+  --color-primary: var(--tinta-600);
+  --color-primary-hover: var(--tinta-700);
+  --color-primary-subtle: var(--tinta-50);
+  --color-primary-fg: var(--papel-0);
+  --color-primary-dark: var(--tinta-950);
+
+  --color-success: var(--verde-600);
+  --color-success-subtle: var(--verde-100);
+  --color-success-fg: var(--verde-600);
+
+  --color-danger: var(--vermelho-600);
+  --color-danger-subtle: var(--vermelho-100);
+  --color-danger-fg: var(--vermelho-600);
+
+  --color-warning: var(--ambar-600);
+  --color-warning-subtle: var(--ambar-100);
+  --color-warning-fg: var(--ambar-600);
+
+  --color-info: var(--ciano-600);
+  --color-info-subtle: var(--ciano-100);
+  --color-info-fg: var(--ciano-600);
+
+  --color-forecast: var(--roxo-600);
+  --color-forecast-subtle: var(--roxo-100);
+  --color-forecast-fg: var(--roxo-600);
+
+  --color-efficiency: var(--verde-600);
+  --color-efficiency-subtle: var(--verde-100);
+  --color-efficiency-fg: var(--verde-600);
+
+  --color-bg: var(--papel-50);
+  --color-surface: var(--papel-0);
+  --color-surface-raised: var(--papel-0);
+  --color-surface-hover: var(--papel-100);
+  --color-surface-sunken: var(--papel-100);
+
+  --color-text: var(--papel-950);
+  --color-text-secondary: var(--papel-600);
+  --color-text-muted: var(--papel-500);
+  --color-text-inverse: var(--papel-0);
+
+  /* Fio: a separação padrão do produto. Onde há fio, não precisa de caixa. */
+  --color-border: var(--papel-200);
+  --color-border-strong: var(--papel-300);
+  --color-ring: color-mix(in srgb, var(--color-primary) 16%, transparent);
+
+  --color-nav-bg: var(--tinta-950);
+  --color-nav-fg: #93a3ba;
+  --color-nav-fg-active: var(--papel-0);
+  --color-nav-active-bg: rgb(255 255 255 / 0.07);
+  --color-nav-border: rgb(255 255 255 / 0.09);
+
+  /* Dados: separados por luminosidade e croma, não só por matiz — continuam
+     distinguíveis impressos em preto e branco. */
+  --chart-1: #1e4fa3;
+  --chart-2: #2b8659;
+  --chart-3: #c2740c;
+  --chart-4: #8253ad;
+  --chart-5: #16697a;
+  --chart-6: #c03a2e;
+  --chart-grid: var(--papel-200);
+  --chart-axis: var(--papel-500);
+
+  /* ==================================================================
+     CAMADA 3 · COMPONENTE
+     ================================================================== */
+  --button-height-sm: 30px;
+  --button-height-md: 38px;
+  --button-height-lg: 46px;
+  --button-radius: var(--radius-md);
+  --button-font-weight: 550;
+  --button-transition: var(--duration-fast) var(--ease-out);
+
+  --card-padding: var(--spacing-xl);
+  --card-radius: var(--radius-lg);
+  --card-shadow: none;
+  --card-shadow-hover: var(--shadow-md);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+
+  --input-height: 38px;
+  --input-radius: var(--radius-md);
+  --input-border: var(--color-border-strong);
+  --input-focus-ring: 0 0 0 3px var(--color-ring);
+
+  --modal-overlay-bg: rgb(28 27 25 / 0.42);
+  --modal-backdrop-blur: 3px;
+  --modal-radius: var(--radius-xl);
+  --modal-shadow: var(--shadow-elevation);
+
+  --nav-height: 56px;
+  --sidebar-width: 244px;
+  --sidebar-width-collapsed: 60px;
+  --bottomnav-height: 56px;
+
+  --table-row-hover: var(--color-surface-hover);
+  --table-header-bg: transparent;
+}
+
+/* ============================================================================
+   TEMA ESCURO — sala de controle.
+   Não é o claro invertido: a rampa de superfícies é própria, os fios ganham
+   peso porque a sombra some, e os textos são levemente mornos para não
+   vibrar sobre grafite.
+   ========================================================================== */
+.dark {
+  --color-primary: #6f9fe0;
+  --color-primary-hover: #8fb6ea;
+  --color-primary-subtle: rgb(111 159 224 / 0.14);
+  --color-primary-fg: var(--grafite-950);
+
+  --color-success: var(--verde-400);
+  --color-success-subtle: rgb(79 168 122 / 0.15);
+  --color-success-fg: #74c39a;
+
+  --color-danger: var(--vermelho-400);
+  --color-danger-subtle: rgb(217 105 93 / 0.15);
+  --color-danger-fg: #e58b80;
+
+  --color-warning: var(--ambar-400);
+  --color-warning-subtle: rgb(221 154 51 / 0.15);
+  --color-warning-fg: #e8b567;
+
+  --color-info: var(--ciano-400);
+  --color-info-subtle: rgb(74 168 186 / 0.15);
+  --color-info-fg: #6fc0d0;
+
+  --color-forecast: var(--roxo-400);
+  --color-forecast-subtle: rgb(163 124 199 / 0.15);
+  --color-forecast-fg: #bb9bd7;
+
+  --color-efficiency: var(--verde-400);
+  --color-efficiency-subtle: rgb(79 168 122 / 0.15);
+  --color-efficiency-fg: #74c39a;
+
+  --color-bg: var(--grafite-950);
+  --color-surface: var(--grafite-900);
+  --color-surface-raised: var(--grafite-800);
+  --color-surface-hover: var(--grafite-800);
+  --color-surface-sunken: #0b0e12;
+
+  --color-text: #e9e7e2;
+  --color-text-secondary: var(--grafite-400);
+  --color-text-muted: var(--grafite-500);
+  --color-text-inverse: var(--grafite-950);
+
+  --color-border: var(--grafite-700);
+  --color-border-strong: var(--grafite-600);
+  --color-ring: color-mix(in srgb, #6f9fe0 26%, transparent);
+
+  --color-nav-bg: #090c11;
+  --color-nav-fg: var(--grafite-400);
+  --color-nav-fg-active: #e9e7e2;
+  --color-nav-active-bg: rgb(255 255 255 / 0.06);
+  --color-nav-border: rgb(255 255 255 / 0.07);
+
+  /* Rampa de dados reacendida: as mesmas matizes não passam de 4,5:1 no escuro */
+  --chart-1: #6f9fe0;
+  --chart-2: #57bd8a;
+  --chart-3: #e0a24a;
+  --chart-4: #b18ad4;
+  --chart-5: #52b3c7;
+  --chart-6: #e07b6f;
+  --chart-grid: var(--grafite-700);
+  --chart-axis: var(--grafite-500);
+
+  --shadow-xs: 0 1px 2px -1px rgb(0 0 0 / 0.6);
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 0.6);
+  --shadow-md: 0 2px 6px -2px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 10px 20px -10px rgb(0 0 0 / 0.7);
+  --shadow-xl: 0 24px 40px -20px rgb(0 0 0 / 0.8);
+  --shadow-elevation: 0 32px 56px -28px rgb(0 0 0 / 0.85);
+
+  --card-shadow: none;
+  --card-shadow-hover: var(--shadow-md);
+  --modal-overlay-bg: rgb(4 6 9 / 0.66);
+}

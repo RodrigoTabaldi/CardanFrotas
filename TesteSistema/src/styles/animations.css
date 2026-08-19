@@ -1,0 +1,100 @@
+/* ============================================================================
+   FleetTrack Pro — Movimento
+
+   Duas regras governam tudo aqui:
+
+   1. Quanto mais frequente a interação, menos ela anima. Um botão que o
+      despachante aperta cem vezes por dia recebe 60ms de resposta tátil e
+      nada mais. Um modal, que abre duas vezes por dia, pode ter entrada.
+
+   2. Desaceleração exponencial, a partir de um estado já visível. Nada de
+      mola, elástico ou ultrapassagem — coisa real freia suave, e overshoot
+      data a interface.
+   ========================================================================== */
+
+@keyframes ft-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Deslocamento curto: 8px lê como "assentou", 16px lê como "voou até aqui" */
+@keyframes ft-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ft-scale-in {
+  from { opacity: 0; transform: scale(0.985) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes ft-slide-in-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Erro de validação: 2–3px de percurso. O bastante para sentir, não para irritar. */
+@keyframes ft-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+/* Sinal de rastreamento vivo. Sem escala grande: é um pulso de rádio,
+   não um botão querendo atenção. */
+@keyframes ft-pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.5; }
+  70%  { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes ft-skeleton {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes ft-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Disparado quando um valor em tempo real muda, para o olho ir até o delta */
+@keyframes ft-flash {
+  0%   { background-color: transparent; }
+  30%  { background-color: var(--color-primary-subtle); }
+  100% { background-color: transparent; }
+}
+
+@keyframes ft-marker-drop {
+  from { transform: translateY(-10px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Utilitários
+   -------------------------------------------------------------------------- */
+.animate-fade-in       { animation: ft-fade-in var(--duration-base) var(--ease-out) both; }
+.animate-slide-up      { animation: ft-slide-up var(--duration-slow) var(--ease-out) both; }
+.animate-scale-in      { animation: ft-scale-in var(--duration-base) var(--ease-out) both; }
+.animate-shake         { animation: ft-shake 180ms var(--ease-in-out); }
+.animate-skeleton      { animation: ft-skeleton 1.5s var(--ease-in-out) infinite; }
+.animate-spin-fast     { animation: ft-spin 780ms linear infinite; }
+.animate-flash         { animation: ft-flash 900ms var(--ease-out); }
+.animate-marker-drop   { animation: ft-marker-drop 260ms var(--ease-out) both; }
+.animate-pulse-ring    { animation: ft-pulse-ring 2.4s var(--ease-out) infinite; }
+.animate-slide-in-left { animation: ft-slide-in-left var(--duration-slow) var(--ease-out) both; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion — inegociável.
+   As animações colapsam para instantâneo; nada depende de movimento para
+   ser legível.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
