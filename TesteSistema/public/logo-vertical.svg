@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 156" width="220" height="156" role="img" aria-label="Cardan — Gestão de frotas">
+  <title>Cardan — Gestão de frotas</title>
+  <!-- Lockup vertical: para assinatura centrada, tela de abertura e impresso. -->
+  <mask id="cardan-v-furo">
+    <rect width="220" height="156" fill="#fff"/>
+    <circle cx="110" cy="44" r="9" fill="#000"/>
+  </mask>
+
+  <g mask="url(#cardan-v-furo)" transform="translate(66 0)" fill="#F2A33C">
+    <circle cx="44" cy="44" r="41" fill="none" stroke="#F2A33C" stroke-width="3"/>
+    <rect x="38" y="8" width="12" height="72" rx="4"/>
+    <rect x="8" y="38" width="72" height="12" rx="4"/>
+  </g>
+
+  <text x="110" y="126" text-anchor="middle" font-family="'Space Grotesk','Inter',system-ui,sans-serif"
+        font-size="29" font-weight="500" letter-spacing="5.2" fill="currentColor">CARDAN</text>
+  <text x="110" y="145" text-anchor="middle" font-family="'Inter',system-ui,sans-serif" font-size="9.5"
+        font-weight="500" letter-spacing="2.6" fill="currentColor" opacity="0.6">GESTÃO DE FROTAS</text>
+</svg>

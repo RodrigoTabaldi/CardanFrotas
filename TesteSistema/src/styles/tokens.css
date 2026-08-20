@@ -1,0 +1,346 @@
+/* ============================================================================
+   CARDAN — Design Tokens
+
+   MUNDO VISUAL: "a junta que transmite força".
+   Cardan é a junta universal que leva o giro do motor até a roda mesmo quando
+   os eixos não estão alinhados. É a metáfora do produto: transmitir decisão
+   até a ponta da operação, por mais torto que esteja o caminho. Daí saem três
+   decisões que atravessam tudo:
+
+     · a tela clara é osso — papel de romaneio, nunca branco de laboratório;
+     · a tela escura é grafite de oficina — quente, não o claro invertido;
+     · o âmbar é o único elemento que pede atenção, e por isso é raro.
+
+   Três camadas:
+     1 · Primitivo  — valores crus. Componente nenhum usa.
+     2 · Semântico  — papéis. É o que os componentes consomem.
+     3 · Componente — contratos por componente, montados sobre a camada 2.
+   ========================================================================== */
+
+:root {
+  /* ==================================================================
+     CAMADA 1 · PRIMITIVO
+     ================================================================== */
+
+  /* Âmbar — a cor da marca. #F2A33C é o âmbar do símbolo e do sinal de
+     atenção rodoviário. Ele é luminoso demais para virar texto sobre osso,
+     então a rampa desce até um bronze queimado que aguenta ser tipografia.
+     Regra da casa: âmbar puro preenche, âmbar profundo escreve. */
+  --ambar-50: #fdf5e8;
+  --ambar-100: #fae8c8;
+  --ambar-200: #f7d59a;
+  --ambar-400: #f5b662;
+  --ambar-500: #f2a33c;
+  --ambar-600: #d4841b;
+  --ambar-700: #9c5c0a;
+  --ambar-800: #7a4708;
+
+  /* Grafite — o neutro escuro da marca. Tem um resto de quente que impede a
+     tela escura de virar azul de terminal. */
+  --grafite-950: #0e0f11;
+  --grafite-900: #16181a;
+  --grafite-800: #1e2124;
+  --grafite-700: #272b2f;
+  --grafite-600: #363b40;
+  --grafite-500: #5d6166;
+  --grafite-400: #9aa0a6;
+  --grafite-300: #c2c7cb;
+
+  /* Osso — neutros mornos. Cinza puro é o default de quem não escolheu;
+     estes carregam ocre suficiente para a tela parecer documento. */
+  --osso-0: #ffffff;
+  --osso-50: #fafaf7;
+  --osso-100: #f2f1ec;
+  --osso-200: #e3e1d9;
+  --osso-300: #d0cdc3;
+  --osso-500: #7a7b75;
+  --osso-600: #6e6f6a;
+  --osso-950: #16181a;
+
+  /* Verde eixo — o "seguindo" da marca. Petróleo esverdeado, não o verde de
+     confirmação que todo framework entrega. */
+  --verde-700: #2c5f53;
+  --verde-600: #3b7d6e;
+  --verde-400: #6bb3a2;
+  --verde-100: #dcede8;
+
+  /* Alerta — o vermelho de terra queimada da marca. */
+  --alerta-700: #9d3624;
+  --alerta-600: #c4482f;
+  --alerta-400: #e08066;
+  --alerta-100: #f8e0da;
+
+  /* Eixo frio e ameixa — não estão no brand board porque a marca não precisa
+     deles para se apresentar, mas o produto precisa de "informativo" e de
+     "projeção". Ambos foram dessaturados até caberem na mesma família terrosa. */
+  --eixo-600: #2f6e80;
+  --eixo-400: #5ea3bc;
+  --eixo-100: #dceaef;
+  --ameixa-600: #6a5b8c;
+  --ameixa-400: #a08fc4;
+  --ameixa-100: #e8e4f0;
+
+  /* Famílias — as três vozes do brand board.
+     Source Serif 4: serifa de livro contábil, não de startup. Título e
+       números grandes ganham o peso de documento assinado, não de app.
+     Inter: interface e corpo. Some, que é o trabalho dela.
+     JetBrains Mono: só onde monoespaçado é medida de verdade — placa, km,
+       R$, horário —, nunca como fantasia de "técnico". */
+  --font-family-display: 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-family-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Espaço — base 4, com os passos intermediários que uma escala de 8 perde */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  /* Raio — o rx:4 das barras do símbolo e o rx:12 dos cartões do brand board.
+     Cápsula é enfeite; aqui só o chip de status merece. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 9999px;
+
+  /* Sombra — todas com deslocamento e desfoque, tingidas de grafite quente.
+     Halo colorido sem offset é decoração, e por isso não existe aqui. */
+  --shadow-xs: 0 1px 2px -1px rgb(22 24 26 / 0.14);
+  --shadow-sm: 0 1px 2px -1px rgb(22 24 26 / 0.14);
+  --shadow-md: 0 2px 4px -2px rgb(22 24 26 / 0.16), 0 1px 2px -1px rgb(22 24 26 / 0.1);
+  --shadow-lg: 0 8px 16px -8px rgb(22 24 26 / 0.2), 0 2px 6px -3px rgb(22 24 26 / 0.12);
+  --shadow-xl: 0 20px 32px -16px rgb(22 24 26 / 0.26), 0 6px 12px -6px rgb(22 24 26 / 0.14);
+  --shadow-elevation: 0 28px 48px -24px rgb(22 24 26 / 0.32), 0 8px 16px -8px rgb(22 24 26 / 0.16);
+
+  /* Tempo */
+  --duration-instant: 60ms;
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-slower: 480ms;
+  --duration-chart: 620ms;
+
+  /* Curvas — desaceleração exponencial. Objetos reais param suave;
+     mola e elástico datam a interface, então não há nenhuma aqui. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Mantido pelo nome porque componentes já o consomem; hoje é a mesma
+     desaceleração exponencial, sem ultrapassagem. */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Empilhamento */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+
+  /* ==================================================================
+     CAMADA 2 · SEMÂNTICO — tema claro
+     ================================================================== */
+
+  /* A marca em duas funções.
+     --color-primary preenche: âmbar puro, sempre com grafite por cima (10:1).
+     --color-primary-ink escreve: bronze queimado, porque #F2A33C sobre osso
+     dá 1,9:1 e nenhum brand book justifica texto ilegível. */
+  --color-brand: var(--ambar-500);
+  --color-primary: var(--ambar-500);
+  --color-primary-hover: var(--ambar-600);
+  --color-primary-ink: var(--ambar-700);
+  --color-primary-subtle: var(--ambar-50);
+  --color-primary-fg: var(--grafite-900);
+  --color-primary-dark: var(--grafite-900);
+
+  --color-success: var(--verde-600);
+  --color-success-subtle: var(--verde-100);
+  --color-success-fg: var(--verde-700);
+
+  --color-danger: var(--alerta-600);
+  --color-danger-subtle: var(--alerta-100);
+  --color-danger-fg: var(--alerta-700);
+
+  /* Âmbar também é o "atenção" — verde/âmbar/alerta é o semáforo, e é a
+     leitura mais honesta possível num produto de estrada. O que separa
+     "atenção" de "ação primária" é a forma: chip tingido com tinta bronze
+     de um lado, preenchimento sólido do outro. */
+  --color-warning: var(--ambar-600);
+  --color-warning-subtle: var(--ambar-50);
+  --color-warning-fg: var(--ambar-700);
+
+  --color-info: var(--eixo-600);
+  --color-info-subtle: var(--eixo-100);
+  --color-info-fg: var(--eixo-600);
+
+  --color-forecast: var(--ameixa-600);
+  --color-forecast-subtle: var(--ameixa-100);
+  --color-forecast-fg: var(--ameixa-600);
+
+  --color-efficiency: var(--verde-600);
+  --color-efficiency-subtle: var(--verde-100);
+  --color-efficiency-fg: var(--verde-700);
+
+  --color-bg: var(--osso-50);
+  --color-surface: var(--osso-0);
+  --color-surface-raised: var(--osso-0);
+  --color-surface-hover: var(--osso-100);
+  --color-surface-sunken: var(--osso-100);
+
+  --color-text: var(--osso-950);
+  --color-text-secondary: var(--osso-600);
+  --color-text-muted: var(--osso-500);
+  --color-text-inverse: var(--osso-50);
+
+  /* Fio: a separação padrão do produto. Onde há fio, não precisa de caixa. */
+  --color-border: var(--osso-200);
+  --color-border-strong: var(--osso-300);
+  /* O anel de foco acompanha a tinta legível, não o âmbar puro: 3:1 contra
+     osso é requisito, não preferência. */
+  --color-focus: var(--ambar-700);
+  --color-ring: color-mix(in srgb, var(--ambar-600) 24%, transparent);
+
+  /* Navegação — o trilho grafite do brand board, com o âmbar como marcador. */
+  --color-nav-bg: var(--grafite-900);
+  --color-nav-fg: #93958f;
+  --color-nav-fg-active: var(--osso-50);
+  --color-nav-accent: var(--ambar-500);
+  --color-nav-active-bg: rgb(242 163 60 / 0.12);
+  --color-nav-border: rgb(250 250 247 / 0.09);
+
+  /* Dados: separados por luminosidade e croma, não só por matiz — continuam
+     distinguíveis impressos em preto e branco. A série 1 é o âmbar rebaixado
+     ao passo que passa 3:1 sobre osso; linha fina não é texto, mas também
+     não pode sumir. */
+  --chart-1: #c77d14;
+  --chart-2: #3b7d6e;
+  --chart-3: #2f6e80;
+  --chart-4: #c4482f;
+  --chart-5: #6a5b8c;
+  --chart-6: #5d6166;
+  --chart-grid: var(--osso-200);
+  --chart-axis: var(--osso-500);
+
+  /* ==================================================================
+     CAMADA 3 · COMPONENTE
+     ================================================================== */
+  --button-height-sm: 30px;
+  --button-height-md: 38px;
+  --button-height-lg: 46px;
+  --button-radius: var(--radius-md);
+  --button-font-weight: 550;
+  --button-transition: var(--duration-fast) var(--ease-out);
+
+  --card-padding: var(--spacing-xl);
+  --card-radius: var(--radius-lg);
+  --card-shadow: none;
+  --card-shadow-hover: var(--shadow-md);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+
+  --input-height: 38px;
+  --input-radius: var(--radius-md);
+  --input-border: var(--color-border-strong);
+  --input-focus-ring: 0 0 0 3px var(--color-ring);
+
+  --modal-overlay-bg: rgb(22 24 26 / 0.42);
+  --modal-backdrop-blur: 3px;
+  --modal-radius: var(--radius-xl);
+  --modal-shadow: var(--shadow-elevation);
+
+  --nav-height: 56px;
+  --sidebar-width: 244px;
+  --sidebar-width-collapsed: 60px;
+  --bottomnav-height: 56px;
+
+  --table-row-hover: var(--color-surface-hover);
+  --table-header-bg: transparent;
+}
+
+/* ============================================================================
+   TEMA ESCURO — a oficina à noite.
+   Não é o claro invertido: a rampa de superfícies parte do grafite da marca,
+   os fios ganham peso porque a sombra some, e aqui o âmbar finalmente pode
+   escrever — sobre grafite ele dá 8,5:1.
+   ========================================================================== */
+.dark {
+  --color-brand: var(--ambar-500);
+  --color-primary: var(--ambar-500);
+  --color-primary-hover: var(--ambar-400);
+  --color-primary-ink: var(--ambar-500);
+  --color-primary-subtle: rgb(242 163 60 / 0.14);
+  --color-primary-fg: var(--grafite-950);
+
+  --color-success: var(--verde-400);
+  --color-success-subtle: rgb(107 179 162 / 0.15);
+  --color-success-fg: #7cc0b0;
+
+  --color-danger: var(--alerta-400);
+  --color-danger-subtle: rgb(224 128 102 / 0.15);
+  --color-danger-fg: #e89982;
+
+  --color-warning: var(--ambar-400);
+  --color-warning-subtle: rgb(245 182 98 / 0.15);
+  --color-warning-fg: #f5b662;
+
+  --color-info: var(--eixo-400);
+  --color-info-subtle: rgb(94 163 188 / 0.15);
+  --color-info-fg: #7ab6cc;
+
+  --color-forecast: var(--ameixa-400);
+  --color-forecast-subtle: rgb(160 143 196 / 0.15);
+  --color-forecast-fg: #b3a4d2;
+
+  --color-efficiency: var(--verde-400);
+  --color-efficiency-subtle: rgb(107 179 162 / 0.15);
+  --color-efficiency-fg: #7cc0b0;
+
+  --color-bg: var(--grafite-900);
+  --color-surface: var(--grafite-800);
+  --color-surface-raised: var(--grafite-700);
+  --color-surface-hover: var(--grafite-700);
+  --color-surface-sunken: var(--grafite-950);
+
+  --color-text: #edece7;
+  --color-text-secondary: #a0a29d;
+  --color-text-muted: #7e817c;
+  --color-text-inverse: var(--grafite-900);
+
+  --color-border: #2e3236;
+  --color-border-strong: #3e4348;
+  --color-focus: var(--ambar-500);
+  --color-ring: color-mix(in srgb, var(--ambar-500) 32%, transparent);
+
+  --color-nav-bg: var(--grafite-950);
+  --color-nav-fg: #8b8d88;
+  --color-nav-fg-active: #edece7;
+  --color-nav-accent: var(--ambar-500);
+  --color-nav-active-bg: rgb(242 163 60 / 0.14);
+  --color-nav-border: rgb(250 250 247 / 0.07);
+
+  /* Rampa de dados reacendida: as mesmas matizes não passam de 3:1 no escuro */
+  --chart-1: #f2a33c;
+  --chart-2: #5fae9b;
+  --chart-3: #5ea3bc;
+  --chart-4: #e07a63;
+  --chart-5: #a08fc4;
+  --chart-6: #9aa0a6;
+  --chart-grid: #2e3236;
+  --chart-axis: #7e817c;
+
+  --shadow-xs: 0 1px 2px -1px rgb(0 0 0 / 0.6);
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 0.6);
+  --shadow-md: 0 2px 6px -2px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 10px 20px -10px rgb(0 0 0 / 0.7);
+  --shadow-xl: 0 24px 40px -20px rgb(0 0 0 / 0.8);
+  --shadow-elevation: 0 32px 56px -28px rgb(0 0 0 / 0.85);
+
+  --card-shadow: none;
+  --card-shadow-hover: var(--shadow-md);
+  --modal-overlay-bg: rgb(8 9 10 / 0.68);
+}
