@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="Cardan">
+  <title>Cardan</title>
+  <!-- A junta cardan de frente: cruzeta dentro do anel, cubo furado.
+       O furo é máscara e não círculo pintado, então a marca pousa sobre
+       qualquer fundo sem precisar de variante. -->
+  <mask id="cardan-furo">
+    <rect width="88" height="88" fill="#fff"/>
+    <circle cx="44" cy="44" r="9" fill="#000"/>
+  </mask>
+
+  <g mask="url(#cardan-furo)" fill="#F2A33C">
+    <circle cx="44" cy="44" r="41" fill="none" stroke="#F2A33C" stroke-width="3"/>
+    <rect x="38" y="8" width="12" height="72" rx="4"/>
+    <rect x="8" y="38" width="72" height="12" rx="4"/>
+  </g>
+</svg>

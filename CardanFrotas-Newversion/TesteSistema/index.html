@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Cardan — Gestão de Frotas</title>
+    <meta
+      name="description"
+      content="Cardan — plataforma de gestão de frota de caminhões com rastreamento GPS em tempo real, controle financeiro e previsão de custos. Sob controle, quilômetro a quilômetro."
+    />
+    <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://cardan.com.br" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cardan" />
+    <meta property="og:title" content="Cardan — Gestão de Frotas" />
+    <meta
+      property="og:description"
+      content="Sob controle, quilômetro a quilômetro. Rastreamento GPS, rentabilidade por rota e previsão de custos numa única plataforma."
+    />
+    <meta property="og:image" content="https://cardan.com.br/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cardan — gestão de frotas" />
+    <meta property="og:url" content="https://cardan.com.br" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografia: três vozes, cada uma com um trabalho.
+         Source Serif 4 carrega título — uma serifa de livro contábil, não de
+           startup, que dá peso institucional ao nome da empresa e aos números
+           grandes do dashboard.
+         Inter carrega interface e corpo, e o trabalho dela é sumir.
+         JetBrains Mono entra só onde monoespaçado é medida: placa, km, R$, hora. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Cardan",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Plataforma de gestão de frota de caminhões com rastreamento em tempo real e análise de rentabilidade.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+
+    <!-- Applies the stored theme before first paint. Without this the app
+         flashes light before React hydrates the user's dark preference. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('cardan.theme') || 'system';
+          var dark =
+            stored === 'dark' ||
+            (stored === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {
+          /* private mode — fall back to light */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

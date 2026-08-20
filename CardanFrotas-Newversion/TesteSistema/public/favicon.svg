@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Cardan">
+  <title>Cardan</title>
+  <!-- Ladrilho de favicon: aqui o cubo é grafite sólido, não máscara — a aba
+       do navegador é fundo desconhecido, e a peça precisa se ler inteira. -->
+  <rect width="256" height="256" rx="56" fill="#16181A"/>
+  <g transform="translate(24 24) scale(2.363636)">
+    <circle cx="44" cy="44" r="41" fill="none" stroke="#F2A33C" stroke-width="3.4"/>
+    <rect x="38" y="8" width="12" height="72" rx="4" fill="#F2A33C"/>
+    <rect x="8" y="38" width="72" height="12" rx="4" fill="#F2A33C"/>
+    <circle cx="44" cy="44" r="9" fill="#16181A"/>
+  </g>
+</svg>

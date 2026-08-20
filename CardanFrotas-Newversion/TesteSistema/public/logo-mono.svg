@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="Cardan">
+  <title>Cardan</title>
+  <!-- Variante monocromática para impressão, gravação e reprodução em uma cor.
+       Herda currentColor; o cubo continua sendo furo, que é o que mantém a
+       peça legível quando não há âmbar para separar as partes. -->
+  <mask id="cardan-mono-furo">
+    <rect width="88" height="88" fill="#fff"/>
+    <circle cx="44" cy="44" r="9" fill="#000"/>
+  </mask>
+
+  <g mask="url(#cardan-mono-furo)" fill="currentColor">
+    <circle cx="44" cy="44" r="41" fill="none" stroke="currentColor" stroke-width="3"/>
+    <rect x="38" y="8" width="12" height="72" rx="4"/>
+    <rect x="8" y="38" width="72" height="12" rx="4"/>
+  </g>
+</svg>

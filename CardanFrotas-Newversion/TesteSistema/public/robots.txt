@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /$
+Disallow: /dashboard
+Disallow: /operacional
+Disallow: /financeiro
+Disallow: /frota
+Disallow: /manutencao
+Disallow: /configuracao
+
+Sitemap: https://fleettrack.com.br/sitemap.xml
